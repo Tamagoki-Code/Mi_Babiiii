@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You Button</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6f0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #ff4d6d;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #e6004c;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 3s ease forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-200px);
+        opacity: 0;
+      }
+    }
+
+    .love-text {
+      position: absolute;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ff1a4d;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: popUp 2s ease forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      20% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+      40% {
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="loveBtn">Click Me 💖</button>
+  </div>
+
+  <script>
+    const button = document.getElementById("loveBtn");
+    const heartEmojis = ["❤️", "💕", "💓", "💗", "💖", "💞", "💘", "💝"];
+
+    button.addEventListener("click", () => {
+      // Create floating heart
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = (window.innerHeight - 100) + "px";
+      document.body.appendChild(heart);
+
+      // Remove heart after animation
+      setTimeout(() => heart.remove(), 3000);
+
+      // Create random love text popup
+      const loveText = document.createElement("div");
+      loveText.className = "love-text";
+      loveText.textContent = "I love you, mi babi!!! ❤️";
+
+      // Random position anywhere on screen
+      const randomX = Math.random() * (window.innerWidth - 200);
+      const randomY = Math.random() * (window.innerHeight - 100);
+      loveText.style.left = `${randomX}px`;
+      loveText.style.top = `${randomY}px`;
+
+      document.body.appendChild(loveText);
+
+      // Remove text after animation
+      setTimeout(() => loveText.remove(), 2000);
+    });
+  </script>
+</body>
+</html>
